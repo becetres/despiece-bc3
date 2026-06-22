@@ -44,6 +44,11 @@ function generar() {
 
     const grosor = 1.9;
     const esFregadero = l.toUpperCase().includes("FREGADERO");
+    let tipo = "BAJO";
+
+if (l.toUpperCase().includes("ALTO")) tipo = "ALTO";
+if (l.toUpperCase().includes("COL")) tipo = "COL";
+if (l.toUpperCase().includes("BAJO")) tipo = "BAJO";
 
     // Costados
     const costadoAlto = alto;
@@ -60,7 +65,7 @@ function generar() {
 
     // HTML base piezas comunes
     html += `
-      <h4><b>${l}</b></h4>
+      <h4><b>${tipo}</b> — ${l}</h4>
 
       <div class="pieza"><input type="checkbox"> Costado 1: ${costadoAlto} x ${costadoFondo}</div>
       <div class="pieza"><input type="checkbox"> Costado 2: ${costadoAlto} x ${costadoFondo}</div>
