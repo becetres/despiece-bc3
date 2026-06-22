@@ -30,7 +30,33 @@ function generar() {
   const texto = document.getElementById("input").value;
   const lineas = texto.split("\n");
   let html = "";
+function aplicarReglas(tipo, datos, base) {
+  let piezasExtra = [];
 
+  if (tipo === "BAJO" && datos.esFregadero) {
+    piezasExtra.push(
+      { nombre: "Regleta 1", medida: `10 x ${datos.ancho}` },
+      { nombre: "Regleta 2", medida: `10 x ${datos.ancho}` },
+      { nombre: "Regleta 3", medida: `8 x ${datos.ancho}` }
+    );
+  }
+
+  if (tipo === "ALTO") {
+    if (datos.alto > 70) {
+      piezasExtra.push(
+        { nombre: "Balda extra", medida: `${base.sueloAncho} x ${datos.fondo}` }
+      );
+    }
+  }
+
+  if (tipo === "COL") {
+    piezasExtra.push(
+      { nombre: "Refuerzo columna", medida: `${base.sueloAncho} x ${datos.fondo}` }
+    );
+  }
+
+  return piezasExtra;
+}
   lineas.forEach(l => {
     if (!l.trim()) return;
 
