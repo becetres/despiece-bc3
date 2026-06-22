@@ -36,7 +36,6 @@ function generar() {
 
     // Extraer medidas tipo 80*60*58
     const match = l.match(/(\d+)\*(\d+)\*(\d+)/);
-
     if (!match) return;
 
     const alto = parseFloat(match[1]);
@@ -44,22 +43,40 @@ function generar() {
     const fondo = parseFloat(match[3]);
 
     const grosor = 1.9;
+    const esFregadero = l.toUpperCase().includes("FREGADERO");
 
-    // SOLO lógica base inicial (MUEBLE SIMPLE)
+    // Costados
     const costadoAlto = alto;
     const costadoFondo = fondo;
 
-    const sueloAncho = ancho - (2 * grosor);
-    const sueloFondo = fondo;
+    // Suelo
+    let sueloAncho = ancho - (2 * grosor);
+    let sueloFondo = fondo;
 
+    // Ajuste fregadero
+    if (esFregadero) {
+      sueloAncho = ancho - 6;
+    }
+
+    // HTML base piezas comunes
     html += `
-      <h4>${l}</h4>
+      <h4><b>${l}</b></h4>
 
       <div class="pieza"><input type="checkbox"> Costado 1: ${costadoAlto} x ${costadoFondo}</div>
       <div class="pieza"><input type="checkbox"> Costado 2: ${costadoAlto} x ${costadoFondo}</div>
 
       <div class="pieza"><input type="checkbox"> Suelo 1: ${sueloAncho.toFixed(1)} x ${sueloFondo}</div>
     `;
+
+    // 👉 REGLETAS SOLO PARA FREGADERO
+    if (esFregadero) {
+      html += `
+        <div class="pieza"><input type="checkbox"> Regleta 1: 10 x ${ancho}</div>
+        <div class="pieza"><input type="checkbox"> Regleta 2: 10 x ${ancho}</div>
+        <div class="pieza"><input type="checkbox"> Regleta 3: 8 x ${ancho}</div>
+      `;
+    }
+
   });
 
   document.getElementById("resultado").innerHTML = html;
